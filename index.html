@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>綠活圖遊台灣 3D</title>
 <style>
 :root{--sea:#8db4c4;--sea2:#6f9db1;--ink:#24382f;--paper:#f3ecda;--cream:#fbf7ec;--line:#cfc4a6;
@@ -87,22 +87,43 @@ aside{overflow:auto;padding:0 16px 16px}
 .paper{background:var(--cream);max-width:330px;min-height:300px;margin:auto;padding:26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:20px;font-weight:700;color:var(--c);border:12px solid #ecd6a2;border-radius:10px;line-height:1.6;animation:rise .3s ease-out}
 .paper b{font-size:96px;line-height:1.1;font-weight:900}.paper small{font-size:15px;font-weight:400;color:var(--ink)}
 .ic{display:inline-block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-@media(max-width:1000px){body{height:auto;overflow:visible}main{display:block}#stage{position:sticky;top:0;height:48dvh;z-index:5}aside{padding:12px 10px}#hint{display:none}#cam{left:8px;right:8px;gap:5px;flex-wrap:wrap}#cam button{padding:6px 8px;font-size:14px}
- header{padding:8px 10px;gap:2px 8px;flex-wrap:wrap}h1{font-size:18px;white-space:nowrap}#round{order:5;width:100%;font-size:14px}.link{white-space:nowrap;font-size:15px}#detB{flex-direction:column}#detB img{max-width:100%}}
+
+#bMenu,#strip,.cardBtn,#infoX{display:none}#menu{display:flex;gap:18px;align-items:center}
+@media(max-width:1000px){html{overscroll-behavior:none}body{-webkit-text-size-adjust:100%}
+ header{position:relative;z-index:20;padding:6px 10px;padding-top:max(6px,env(safe-area-inset-top));gap:10px}h1{font-size:16px;padding:3px 8px;letter-spacing:0;white-space:nowrap}#round{font-size:13px;white-space:nowrap}header .sp{flex:1}
+ #bMenu{display:block;background:var(--ink);color:#fff;border:0;border-radius:8px;padding:0 14px;min-height:38px;font-weight:700;white-space:nowrap}
+ #menu{display:none;position:absolute;right:10px;top:calc(100% + 2px);flex-direction:column;align-items:stretch;gap:0;background:var(--cream);border-radius:10px;box-shadow:0 8px 28px #0006;padding:6px;min-width:170px}header.open #menu{display:flex}
+ #menu .link{text-align:left;text-decoration:none;font-size:17px;font-weight:700;padding:11px 14px;border-bottom:1px solid var(--line)}#menu .link:last-child{border:0}
+ main{display:flex;flex-direction:column}#stage{flex:1}
+ #strip{display:flex;gap:5px;padding:0 8px 6px;overflow-x:auto;flex:none;scrollbar-width:none}
+ #strip button{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:5px;border:2px solid transparent;border-radius:8px;background:var(--cream);padding:3px 7px;min-height:36px;font-size:14px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}#strip .act{border-color:var(--pc)}#strip .out{opacity:.45}#strip .dot{width:12px;height:12px}
+ #hint{display:none}#cam{left:6px;right:6px;bottom:6px;gap:5px}#cam button{padding:0 9px;min-height:38px;font-size:14px;flex:1}
+ aside{flex:none;height:clamp(214px,35dvh,310px);padding:0;background:var(--cream);box-shadow:0 -4px 18px #0003;z-index:6;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+ #panel{border-radius:0;margin:0;padding:10px 12px;gap:7px;background:none}#who{font-size:15px}#msg{font-size:18px;line-height:1.3}#sub{font-size:15px;line-height:1.4}#sub:empty{display:none}
+ #opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}#opts .btn{min-height:48px;padding:6px 10px;text-align:center;line-height:1.3}#opts .btn:only-child{grid-column:1/-1}
+ #nar .btn{min-height:40px}#nar{font-size:15px}
+ #icl{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding-top:7px}#icl .icl{margin:0;gap:5px;align-items:center;font-size:14px}#icl .icl p{font-size:0}#icl .icl b{font-size:14px}#icl .icl .ic{width:20px;height:20px}
+ #row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#nar{gap:8px}#row .btn{padding:4px 10px;min-height:42px}.cardBtn{display:block}
+ #view.face{display:none}#view.draw{order:-1;padding:10px 12px 0}#view .paper{min-height:0;max-width:none;padding:8px 12px;border-width:4px;font-size:16px;line-height:1.4;flex-direction:row;gap:12px;text-align:left}#view .paper b{font-size:40px;line-height:1}
+ #info{display:none}body.showInfo #info{display:block;position:fixed;inset:auto 0 0 0;z-index:30;max-height:78dvh;overflow:auto;background:var(--cream);padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-radius:14px 14px 0 0;box-shadow:0 -8px 40px #0008}
+ #infoX{display:block;position:sticky;top:0;margin:0 0 4px auto;min-height:40px;background:var(--cream)}#info .chip{font-size:15px;padding:5px 10px}#log{height:auto;max-height:none}
+ dialog{padding:18px 16px;max-width:96vw}dialog .foot{position:sticky;bottom:-18px;background:var(--cream);padding:10px 0;margin:10px 0 -10px}dialog .btn{min-height:46px}.seat{grid-template-columns:16px 1fr 88px}.seat input,select{min-height:44px}
+ #detB{flex-direction:column}#detB img{width:100%;max-width:340px;margin:auto}#sound .pick,.vol{gap:10px}}
+@media(max-width:1000px) and (max-height:520px) and (orientation:landscape){main{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto minmax(0,1fr)}#strip{grid-column:1/3}aside{height:auto;min-height:0}header{padding-top:4px;padding-bottom:4px}#cam button{min-height:34px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){#view img,.paper{animation:none}}
 </style>
 </head>
 <body>
 <header><h1>綠活圖遊台灣</h1><span id="round"></span><span class="sp"></span>
-<button class="link" id="bSpeed">速度：一般</button><button class="link" id="bSound">聲音</button><button class="link" id="bLeg">ICON 說明</button><button class="link" id="bRules">規則</button><button class="link" id="bNew">新遊戲</button></header>
-<main>
+<button id="bMenu" aria-expanded="false" aria-controls="menu">選單</button><div id="menu"><button class="link" id="bSpeed">速度：一般</button><button class="link" id="bSound">聲音</button><button class="link" id="bLeg">ICON 說明</button><button class="link" id="bRules">規則</button><button class="link" id="bNew">新遊戲</button></div></header>
+<main><div id="strip" aria-label="玩家現金"></div>
  <div id="stage"><canvas id="gl" tabindex="0" aria-label="3D 圖板，方向鍵旋轉，加減號縮放"></canvas>
   <div id="cam"><button id="vHome">重設視角</button><button id="vTop">俯視</button><button id="vIco">看 ICON</button><button id="vFol" aria-pressed="false">跟隨棋子</button></div>
   <p id="hint">滑鼠移到 ICON 上會拿起並顯示名稱，拖曳旋轉，滾輪縮放</p><div id="tip" role="tooltip" hidden></div>
-  <div id="nogl" hidden>這個瀏覽器無法顯示 3D 畫面，請改開 2D 版。</div></div>
- <aside><div id="panel"><div id="who"></div><p id="msg" aria-live="polite"></p><p id="sub"></p><div id="opts"></div><div id="nar"></div><div id="icl"></div></div>
+  <div id="nogl" hidden>這個瀏覽器無法顯示 3D 畫面，請更新瀏覽器，或改用 Chrome 開啟。</div></div>
+ <aside><div id="panel"><div id="who"></div><p id="msg" aria-live="polite"></p><p id="sub"></p><div id="opts"></div><div id="row"><div id="nar"></div><button class="btn cardBtn" id="cardB" hidden>看景點卡</button></div><div id="icl"></div></div>
   <div id="view" hidden></div>
-  <div id="info"><section><h2>玩家</h2><div id="players"></div></section><section><h2>遊戲紀錄</h2><ul id="log" tabindex="0" aria-label="遊戲紀錄"></ul></section></div></aside>
+  <div id="info"><button class="btn" id="infoX">關閉</button><section><h2>玩家</h2><div id="players"></div></section><section><h2>遊戲紀錄</h2><ul id="log" tabindex="0" aria-label="遊戲紀錄"></ul></section></div></aside>
 </main>
 
 <dialog id="setup"><h2>開始新遊戲</h2>
@@ -136,7 +157,7 @@ aside{overflow:auto;padding:0 16px 16px}
 <label class="pick">導覽人聲<select id="v_vn"></select></label>
 <p id="vHint" hidden>用 Microsoft Edge 開啟這個遊戲並連上網路，可以選更自然的人聲。</p>
 <label><input type="checkbox" id="v_auto"> 走到景點時自動播放導覽</label>
-<p style="margin:12px 0 0">導覽播放時，按鍵盤任意鍵就會停止。</p>
+<p style="margin:12px 0 0">導覽播放時，按鍵盤任意鍵就會停止；手機點一下畫面就會停止。</p>
 <div class="foot"><button class="btn" id="vTest">試聽語音</button><button class="btn pri" data-close>完成</button></div></dialog>
 
 <dialog id="over"><h2 id="ovT"></h2><table id="ovB"></table><div class="foot"><button class="btn" data-close>看看圖板</button><button class="btn pri" id="ovN">再玩一次</button></div></dialog>
@@ -320,17 +341,17 @@ function drawTiles(){let c=false;CELLS.forEach((_,i)=>{c=paintTile(i)||c});if(c)
 function hot(i){hotI=i;dirty=true}
 function buildBoard(){paintSea();paintTokens();paintDice();drawTiles();showMap()}
 const UPR={1:[1,0,0,0],6:[1,0,0,Math.PI],3:[0,0,1,Math.PI/2],4:[0,0,1,-Math.PI/2],2:[1,0,0,-Math.PI/2],5:[1,0,0,Math.PI/2]};
-async function rollDice(){const v=[d6(),d6()],R=Math.random;roll={t0:now(),dur:RM?1:1000*Math.max(SPEED,.35)};DICE.forEach((d,k)=>{d.v=v[k];d.ax=[R()-.5,R()-.5,R()-.5];d.sp=(9+R()*5)*(R()<.5?-1:1);d.yaw=(R()-.5)*1.2;d.from=[4.4+k*.4,2.4,1.2-k];d.p=[1.9+k*1.2+R()*.5,.23,-.75+R()*.5]});dirty=true;await wait(1150);return v}
+async function rollDice(){const v=[d6(),d6()],R=Math.random;roll={t0:now(),dur:RM?1:1000*Math.max(SPEED,.35)};DICE.forEach((d,k)=>{d.v=v[k];d.ax=[R()-.5,R()-.5,R()-.5];d.sp=(9+R()*5)*(R()<.5?-1:1);d.yaw=(R()-.5)*1.2;d.from=[4.4+k*.4,2.4,1.2-k];d.p=[1.9+k*1.2+R()*.5,.23,-.75+R()*.5];if(mqN.matches&&followOn){const X=goal.tx-.75+k*1.1+R()*.35,Z=goal.tz-.2+R()*.4;d.p=[X,Math.abs(X)<5&&(X>-3.4)?.5:.23,Z];d.from=[X+2.4,2.4,Z+1.6-k]}});dirty=true;await wait(1150);return v}
 /* 攝影機 */
-const HOME={yaw:0,pitch:.98},cam={yaw:-.35,pitch:.75,dist:26,tx:0,tz:0},goal={yaw:0,pitch:.98,dist:18,tx:0,tz:0};
+const HOME={yaw:0,pitch:matchMedia('(max-width:1000px) and (orientation:portrait)').matches?1.16:.98},cam={yaw:-.35,pitch:.75,dist:26,tx:0,tz:0},goal={yaw:0,pitch:.98,dist:18,tx:0,tz:0};
 const FOV=.56,camVP=(c,asp)=>{const e=[c.tx+Math.sin(c.yaw)*Math.cos(c.pitch)*c.dist,Math.sin(c.pitch)*c.dist,c.tz+Math.cos(c.yaw)*Math.cos(c.pitch)*c.dist],v=look(e,[c.tx,0,c.tz],[0,1,0]);return{e,v,m:mul(persp(FOV,asp,.5,120),v)}};
 const proj=(m,x,y,z)=>{const w=m[3]*x+m[7]*y+m[11]*z+m[15];return[(m[0]*x+m[4]*y+m[8]*z+m[12])/w,(m[1]*x+m[5]*y+m[9]*z+m[13])/w]};
 function fit(c){const asp=cv.clientWidth/Math.max(1,cv.clientHeight);for(let d=8;d<60;d+=.25){const q={...c,dist:d,tx:0,tz:0};let best=null;for(let z=-1;z<=1.5;z+=.1){q.tz=z;const m=camVP(q,asp).m,k=[-6.25,6.25].flatMap(x=>[-4.75,4.75].map(y=>proj(m,x,0,y)));const w=Math.max(...k.flat().map(Math.abs));if(!best||w<best[0])best=[w,z]}if(best[0]<.965)return{dist:d,tz:best[1]}}return{dist:40,tz:0}}
 function setView(v){Object.assign(goal,v,{tx:0},fit(v));goal.yaw=v.yaw;dirty=true}
-function follow(p){if(!followOn)return;const[x,z]=wpos(p.pos);goal.tx=x*.75;goal.tz=z*.75;goal.dist=Math.min(goal.dist,11);dirty=true}
+function follow(p){if(!followOn)return;const[x,z]=wpos(p.pos);goal.tx=x*.75;goal.tz=z*.75;goal.dist=Math.min(goal.dist,mqN.matches?Math.max(6,Math.min(11,cv.clientHeight/43)):11);dirty=true}
 const clampCam=()=>{goal.pitch=Math.max(.25,Math.min(1.53,goal.pitch));goal.dist=Math.max(4,Math.min(45,goal.dist));goal.tx=Math.max(-6,Math.min(6,goal.tx));goal.tz=Math.max(-5,Math.min(5,goal.tz));dirty=true};
 /* 陰影 */
-const SN=2048,shT=gl.createTexture(),shF=gl.createFramebuffer();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,shT);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,SN,SN);
+const SN=matchMedia('(max-width:1000px)').matches?1024:2048,shT=gl.createTexture(),shF=gl.createFramebuffer();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,shT);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,SN,SN);
 [[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));
 gl.bindFramebuffer(gl.FRAMEBUFFER,shF);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,shT,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
 const SUN=nrm([-.45,.85,-.3]),LP=mul(ortho(8.2,1,40),look(SUN.map(v=>v*20),[0,0,0],[0,0,-1]));
@@ -363,17 +384,17 @@ let last=0;
 function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;let mv=false;const k=RM?1:1-Math.exp(-dt*7);for(const q in goal){const d=goal[q]-cam[q];if(Math.abs(d)>.0008){cam[q]+=d*k;mv=true}else cam[q]=goal[q]}
  if(dirty||mv||anims.size||roll){dirty=false;const busy=roll;render();if(busy)dirty=true}requestAnimationFrame(frame)}
 /* 操作 */
-const ptr=new Map();let moved=0,pinch=0;
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size==1)moved=0;pinch=0});
+const ptr=new Map();let moved=0,pinch=0,twist=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size==1)moved=0;pinch=0;twist=null});
 cv.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];ptr.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
- if(ptr.size==2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)goal.dist*=pinch/d;pinch=d;moved=99;pan(dx/2,dy/2)}else if(e.buttons&2||e.shiftKey)pan(dx,dy);else{goal.yaw-=dx*.006;goal.pitch+=dy*.005}clampCam()});
+ if(ptr.size==2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)goal.dist*=pinch/d;pinch=d;const A=Math.atan2(b[1]-a[1],b[0]-a[0]);if(twist!==null){let q=A-twist;q-=Math.round(q/Math.PI)*Math.PI;goal.yaw+=q}twist=A;moved=99;pan(dx/2,dy/2)}else if(e.pointerType=='touch'){pan(dx,dy)}else if(e.buttons&2||e.shiftKey)pan(dx,dy);else{goal.yaw-=dx*.006;goal.pitch+=dy*.005}clampCam()});
 const pan=(dx,dy)=>{const s=goal.dist*FOV/cv.clientHeight,c=Math.cos(goal.yaw),n=Math.sin(goal.yaw);goal.tx-=(dx*c+dy*n)*s;goal.tz-=(-dx*n+dy*c)*s};
-const drop=e=>{ptr.delete(e.pointerId);pinch=0};cv.addEventListener('pointercancel',drop);
-cv.addEventListener('pointerup',e=>{drop(e);if(moved<6&&e.button==0){const h=pickIcon(e.clientX,e.clientY);tip(h&&h.bank?h:null,...local(e));if(h&&h.bank)return;const i=pick(e.clientX,e.clientY);if(i!=null)detail(i)}});
+const drop=e=>{ptr.delete(e.pointerId);pinch=0;twist=null};cv.addEventListener('pointercancel',drop);
+cv.addEventListener('pointerup',e=>{drop(e);if(moved<(e.pointerType=='touch'?14:6)&&e.button==0){if(nar&&PHONE){stopNar();return}const h=pickIcon(e.clientX,e.clientY);tip(h&&h.bank?h:null,...local(e));if(h&&h.bank)return;const i=pick(e.clientX,e.clientY);if(i!=null)detail(i)}});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 cv.addEventListener('wheel',e=>{e.preventDefault();goal.dist*=Math.exp(e.deltaY*.001);clampCam()},{passive:false});
 cv.addEventListener('keydown',e=>{const k={ArrowLeft:['yaw',-.15],ArrowRight:['yaw',.15],ArrowUp:['pitch',.1],ArrowDown:['pitch',-.1],'+':['dist',-1.5],'=':['dist',-1.5],'-':['dist',1.5]}[e.key];if(k){goal[k[0]]+=k[1];clampCam();e.preventDefault()}});
-function pick(x,y){const r=cv.getBoundingClientRect(),nx=(x-r.left)/r.width*2-1,ny=1-(y-r.top)/r.height*2,C=camVP(cam,r.width/r.height);let b=null,bd=15;
+function pick(x,y){const r=cv.getBoundingClientRect(),nx=(x-r.left)/r.width*2-1,ny=1-(y-r.top)/r.height*2,C=camVP(cam,r.width/r.height);let b=null,bd=PHONE?22:15;
  for(const p of PINS){const s=proj(C.m,p.x,p.y||.5,p.z),d=Math.hypot((s[0]-nx)*r.width/2,(s[1]-ny)*r.height/2);if(d<bd){bd=d;b=p.s.i}}if(b!=null)return b;
  const[X,Z]=ground(C,nx,ny,r);if(X==null)return null;
  const i=CELLS.findIndex((c,i)=>{const w=wpos(i);return c.t=='spot'&&Math.abs(w[0]-X)<.5&&Math.abs(w[1]-Z)<.5});return i<0?null:i}
@@ -386,11 +407,12 @@ function tip(h,x,y){const T=$('tip');T.hidden=!h;setLift(h&&h.bank?h.n:null);if(
  if(h.bank){x=h.x-T.offsetWidth/2;y=h.y+4}else{x+=16;y=y+18+T.offsetHeight>H?y-T.offsetHeight-12:y+18}
  T.style.left=Math.max(6,Math.min(x,w-T.offsetWidth-6))+'px';T.style.top=Math.min(y,H-T.offsetHeight-4)+'px'}
 const local=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-cv.addEventListener('pointermove',e=>{if(e.pointerType=='mouse')tip(!e.buttons&&pickIcon(e.clientX,e.clientY),...local(e));else if(moved>=6)tip(null)});
+cv.addEventListener('pointermove',e=>{if(e.pointerType=='mouse')tip(!e.buttons&&pickIcon(e.clientX,e.clientY),...local(e));else if(moved>=14)tip(null)});
 cv.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')tip(null)});
-$('vIco').onclick=()=>{setFollow(false);const k=Math.tan(FOV/2),a=cv.clientWidth/cv.clientHeight;Object.assign(goal,{yaw:0,pitch:1.25,tx:AR.x+AR.w/2,tz:AR.z+AR.h/2,dist:1.12*Math.max(AR.w/2/k/a,AR.h/2/k)});dirty=true};
+$('vIco').onclick=()=>{free();const k=Math.tan(FOV/2),a=cv.clientWidth/cv.clientHeight;Object.assign(goal,{yaw:0,pitch:1.25,tx:AR.x+AR.w/2,tz:AR.z+AR.h/2,dist:1.12*Math.max(AR.w/2/k/a,AR.h/2/k)});dirty=true};
 new ResizeObserver(()=>{if(!followOn)setView({yaw:goal.yaw,pitch:goal.pitch});dirty=true}).observe(cv);
-$('vHome').onclick=()=>{setFollow(false);setView(HOME)};$('vTop').onclick=()=>{setFollow(false);setView({yaw:0,pitch:1.53})};
+$('vHome').onclick=()=>{free();setView(HOME)};$('vTop').onclick=()=>{free();setView({yaw:0,pitch:1.53})};
+const free=()=>{if(!mqN.matches)setFollow(false)};
 const setFollow=v=>{followOn=v;$('vFol').setAttribute('aria-pressed',v)};
 $('vFol').onclick=()=>{setFollow(!followOn);followOn&&G?follow(G.cur||G.ps[0]):setView({yaw:goal.yaw,pitch:goal.pitch})};
 const mqN=matchMedia('(max-width:1000px)');mqN.onchange=()=>{setFollow(mqN.matches);mqN.matches&&G?follow(G.cur||G.ps[0]):setView(HOME)};
@@ -398,8 +420,8 @@ const mqN=matchMedia('(max-width:1000px)');mqN.onchange=()=>{setFollow(mqN.match
 const mask=n=>`--m:url(${ICO[n]})`;
 const ic=n=>`<span class="ic" style='${mask(n)}'></span>`;
 let viewIs='map';
-function side(v){viewIs=v;$('icl').innerHTML='';$('view').hidden=v=='map';$('info').hidden=v!='map'}
-function showMap(){side('map')}
+function side(v){viewIs=v;$('icl').innerHTML='';$('view').hidden=v=='map';$('info').hidden=v!='map'&&!document.body.classList.contains('showInfo')}
+function showMap(){side('map');$('cardB').hidden=true}
 function face(i){const s=spot(i);return IMG[s.id]?`<img src="${IMG[s.id]}" alt="${label(s)}景點卡">`:`<div class="paper" style="--c:var(--nature);border-color:var(--nature)">${s.county}<br>${s.name}<br><small>認養費 ${s.price} 綠幣<br>基本導覽費 ${s.base} 綠幣</small></div>`}
 function players(){cashFx();$('players').innerHTML=G.ps.map(p=>`<div class="pl ${p===G.cur?'act':''} ${p.out?'out':''}" style="--pc:${PC[p.i]}"><div class="r"><span class="dot"></span>${esc(p.name)}<b>${p.out?'破產':p.cash+' 綠幣'}</b></div>${p.out?'':`<small>總值 ${p.cash+assets(p)}${p.vouchers.length?`　ICON 憑證 ${p.vouchers.length} 張`:''}${p.skip?'　暫停一回合':''}</small><div class="ps">${owned(p).map(i=>`<button class="chip ${st(i).mort!==null?'m':''}" style="--c:${spot(i).c}" data-i="${i}">${spot(i).name}${st(i).icons.length>1?' ×'+st(i).icons.length:''}</button>`).join('')}</div>`}</div>`).join('');
  $('players').querySelectorAll('.chip').forEach(b=>b.onclick=()=>detail(+b.dataset.i));
@@ -409,8 +431,14 @@ function head(p){G.head=p;$('who').style.setProperty('--pc',PC[p.i]);$('who').in
 function say(m,s=''){$('msg').textContent=m;$('sub').textContent=s;$('opts').innerHTML=''}
 function log(t){const l=document.createElement('li');l.textContent=t;$('log').prepend(l);while($('log').children.length>120)$('log').lastChild.remove()}
 function detail(i){const s=spot(i),q=G&&st(i);$('detB').innerHTML=(IMG[s.id]?face(i):'')+`<div class="inf"><h2>${label(s)}</h2><button class="btn" data-guide="${i}">聽導覽</button>${s.icons.map(n=>`<div class="icl" style="--k:${kc(n)}">${ic(n)}<span>${n}${q?q.icons.includes(n)?'（已放置）':G.bank.has(n)?'':'（已被買走）':''}<br><small>${DESC[n]}</small></span></div>`).join('')}<p>認養費 ${s.price} 綠幣<br>基本費 ${s.base} 綠幣${s.icons.length>1?`<br>有 2 個 ICON 收 ${s.base+10}，3 個收 ${s.base+20}`:''}</p>${q&&q.owner?`<p>認養者：${esc(q.owner.name)}${q.mort!==null?'（抵押中）':''}</p>`:''}${IMG[s.id]?'':'<p>原卡沒有照片，基本費依其他 90 綠幣景點推定。</p>'}</div>`;$('det').showModal()}
-function showCard(i){side('card');$('icl').innerHTML=icList(spot(i).icons);$('view').innerHTML=face(i)}
-function showDraw(t,x){side('card');$('view').innerHTML=`<div class="paper" style="--c:var(--${t})"><b>${t=='chance'?'?':'!'}</b>${x}</div>`}
+function showCard(i){side('card');$('icl').innerHTML=icList(spot(i).icons);$('cardB').hidden=false;$('cardB').onclick=()=>detail(i);$('view').className='face';$('view').innerHTML=face(i)}
+function showDraw(t,x){side('card');$('cardB').hidden=true;$('view').className='draw';$('view').innerHTML=`<div class="paper" style="--c:var(--${t})"><b>${t=='chance'?'?':'!'}</b>${x}</div>`}
+/* 手機：選單、玩家列、玩家與紀錄 */
+const openInfo=v=>{document.body.classList.toggle('showInfo',v);$('info').hidden=!v&&viewIs!='map'};
+{const P=players;players=()=>{P();$('strip').innerHTML=G.ps.map(p=>`<button class="${p===G.cur?'act':''} ${p.out?'out':''}" style="--pc:${PC[p.i]}" aria-label="${esc(p.name)}，看玩家與紀錄"><span class="dot"></span>${p.out?'破產':p.cash}</button>`).join('');$('strip').querySelectorAll('button').forEach(b=>b.onclick=()=>openInfo(true));if(mqN.matches)$('round').textContent=`第 ${G.round}${G.max?'/'+G.max:''} 輪・ICON 剩 ${G.bank.size}`}}
+$('infoX').onclick=()=>openInfo(false);cv.addEventListener('pointerdown',()=>{openInfo(false);menu(false)});
+const menu=v=>{document.querySelector('header').classList.toggle('open',v);$('bMenu').setAttribute('aria-expanded',v)};
+$('bMenu').onclick=()=>menu(!document.querySelector('header').classList.contains('open'));$('menu').addEventListener('click',()=>menu(false));
 /* ---------- 詢問 ---------- */
 const icList=l=>l.map(n=>`<div class="icl" style="--k:${kc(n)}">${ic(n)}<p><b>${n}</b><br>${DESC[n]}</p></div>`).join('');
 function legend(find){$('lgB').innerHTML=[['永續生活',LIVE,'live'],['人文社會',CULT,'culture'],['自然',Object.keys(DESC).filter(n=>!LIVE.includes(n)&&!CULT.includes(n)),'nature']].map(([t,l,k])=>`<section style="--k:var(--${k})"><h3>${t}</h3><div class="g">${l.map(n=>{const o=G&&SPOTS.find(s=>st(s.i).icons.includes(n));return`<div class="icl ${n===find?'find':''}" style="--k:${kc(n)}">${ic(n)}<p><b>${n}</b><br>${DESC[n]}<br><small>${o?'已放在：'+o.name:'可放在：'+SPOTS.filter(s=>s.icons.includes(n)).map(s=>s.name).join('、')}</small></p></div>`}).join('')}</div></section>`).join('');
@@ -451,20 +479,31 @@ const guideText=i=>{const s=spot(i);return label(s).replace(' ','')+'。'+(GUIDE
 const VOL={music:50,sfx:60,voice:100,auto:true,style:'guitar',vn:'',put:'wood'};
 try{Object.assign(VOL,JSON.parse(localStorage.getItem('greenmap-sound2')||'{}'))}catch{}
 /* 導覽語音：逐句朗讀，任意鍵停止 */
-const TTS=window.speechSynthesis;let nar=null;
+const TTS=window.speechSynthesis;let nar=null;const NOTTS='這個瀏覽器不能朗讀導覽。如果是從 LINE 或 Facebook 點進來的，請改用 Chrome 或 Safari 開啟。';
 const voices=()=>{const r=x=>(/Natural/i.test(x.name)?20:/Google/i.test(x.name)?10:0)+(/TW|Hant/i.test(x.lang)?40:0)+(/HsiaoChen|HsiaoYu/i.test(x.name)?2:0)+(/Yating/i.test(x.name)?1:0);return(TTS?TTS.getVoices():[]).filter(v=>/^(zh|cmn)/i.test(v.lang)&&!/HK|yue/i.test(v.lang)).sort((a,b)=>r(b)-r(a))};
 const pickVoice=loc=>{const v=voices();return loc?v.find(x=>x.localService):v.find(x=>x.name===VOL.vn)||v[0]};
 const vName=v=>{const w=v.name.replace(/^Microsoft /,'').split(/ Online| - /)[0],z={HsiaoChen:'曉臻',HsiaoYu:'曉雨',YunJhe:'雲哲',Hanhan:'涵涵',Yating:'雅婷',Zhiwei:'志威'}[w]||w;return z+(/Natural/i.test(v.name)?'（自然人聲）':/Google/i.test(v.name)?'（線上）':'（電腦內建）')+(/TW/i.test(v.lang)?'':' 中國口音')};
 function voiceUI(){const e=$('v_vn');if(!e)return;const l=voices(),c=pickVoice();e.innerHTML=l.length?l.map(v=>`<option value="${esc(v.name)}" ${v===c?'selected':''}>${esc(vName(v))}</option>`).join(''):'<option>沒有中文語音</option>';$('vHint').hidden=l.some(v=>/Natural/i.test(v.name))}
 if(TTS)TTS.addEventListener?.('voiceschanged',()=>voiceUI());
 if(TTS)TTS.getVoices();
-function narUI(m=''){const e=$('nar');if(!e)return;const i=nar?null:e.dataset.i;e.innerHTML=nar?'<span class="on">導覽播放中，按任意鍵停止</span><button class="btn" data-stop>停止導覽</button>':(m?`<span>${m}</span>`:'')+(i?'<button class="btn" data-play>聽導覽</button>':'')}
+function narUI(m=''){const e=$('nar');if(!e)return;const i=nar?null:e.dataset.i;e.innerHTML=nar?`<span class="on">${nar.ok?(PHONE?'播放中，點畫面停止':'導覽播放中，按任意鍵停止'):'語音準備中…'}</span>`+'<button class="btn" data-stop>停止導覽</button>':(m?`<span>${m}</span>`:'')+(i?'<button class="btn" data-play>聽導覽</button>':'')}
 function stopNar(m){if(!nar)return;const n=nar;nar=null;clearTimeout(n.w);TTS.cancel();duck();narUI(m)}
-function speak(text){stopNar();if(!TTS||!VOL.voice)return;const v=pickVoice();if(!v){narUI('這台裝置沒有中文語音，無法朗讀。');return}
- const n=nar={v,q:(text.match(/[^。！？]+[。！？]?/g)||[text]).reduce((a,s)=>{const k=a.length-1;k>0&&(a[k]+s).length<75?a[k]+=s:a.push(s);return a},[])};TTS.cancel();duck();narUI();
- const next=()=>{if(nar!==n)return;const s=n.q.shift();if(!s)return stopNar();const u=n.u=new SpeechSynthesisUtterance(s);u.voice=n.v;u.lang=n.v.lang;u.rate=.95;u.volume=VOL.voice/100;
-  clearTimeout(n.w);n.w=setTimeout(()=>{if(nar===n)stopNar('語音沒有回應，請確認電腦的聲音設定。')},5000+s.length*600);
-  u.onstart=()=>n.ok=true;u.onend=()=>{if(nar!==n)return;n.ok?next():stopNar('這個視窗不能播放語音，請改用 Chrome 或 Edge 開啟。')};u.onerror=e=>{if(nar!==n)return;const lo=pickVoice(true);if(!n.v.localService&&lo&&!/interrupt|cancel|not-allowed/.test(e.error)){n.v=lo;n.q.unshift(s);return next()}stopNar(e.error=='interrupted'||e.error=='canceled'?'':'語音播放失敗。')};TTS.speak(u)};next()}
+/* 依序試用語音：選定的 → 其他本機語音 → 只指定語言（手機常要這樣）；沒開口或卡住就換下一個 */
+const BAD=new Set(),PHONE=/Android|iPhone|iPad/i.test(navigator.userAgent)||navigator.maxTouchPoints>1&&matchMedia('(pointer:coarse)').matches;
+function speak(text){stopNar();if(!TTS)return narUI(NOTTS);if(!VOL.voice)return narUI('導覽語音已關閉，可以在「聲音」打開。');
+ const all=voices(),v0=pickVoice(),tries=[v0,...all.filter(v=>v.localService&&/TW|Hant/i.test(v.lang)),...all].filter((v,k,a)=>v&&!BAD.has(v.name)&&a.indexOf(v)===k).slice(0,4);
+ if(!TTS.getVoices().length||PHONE)tries.push(null);if(!tries.length&&v0){BAD.clear();tries.push(v0)}
+ if(!tries.length)return narUI('這台裝置沒有中文語音，無法朗讀。');
+ const n=nar={ok:false,v:tries[0],q:(text.match(/[^。！？]+[。！？]?/g)||[text]).reduce((a,s)=>{const k=a.length-1;k>0&&(a[k]+s).length<75?a[k]+=s:a.push(s);return a},[])};
+ if(TTS.speaking||TTS.pending)TTS.cancel();TTS.resume();duck();narUI();
+ const next=()=>{if(nar!==n)return;const s=n.q.shift();if(!s)return stopNar();const v=n.v=tries[0],u=n.u=new SpeechSynthesisUtterance(s);let on=false;
+  const live=()=>nar===n&&n.u===u,arm=(ms,again)=>{clearTimeout(n.w);n.w=setTimeout(()=>fail(again),ms)};
+  const fail=again=>{if(!live())return;n.u=null;clearTimeout(n.w);const x=tries.shift();if(x&&tries.length)BAD.add(x.name);if(!tries.length)return stopNar('語音播不出來，請確認裝置有中文語音而且沒有靜音，再按「聽導覽」。');if(again)n.q.unshift(s);TTS.cancel();next()};
+  if(v){u.voice=v;u.lang=v.lang.replace('_','-')}else u.lang='zh-TW';u.rate=.95;u.volume=VOL.voice/100;
+  u.onstart=()=>{if(!live())return;on=true;arm(4000+s.length*450,false);if(!n.ok){n.ok=true;narUI()}};
+  u.onend=()=>{if(live())on?next():fail(true)};
+  u.onerror=e=>{if(!live())return;if(/cancel|interrupt/.test(e.error)&&!on&&!n.re){n.re=1;n.u=null;clearTimeout(n.w);n.q.unshift(s);n.w=setTimeout(next,200);return}e.error=='not-allowed'?stopNar('請按「聽導覽」開始播放。'):fail(!on)};
+  arm(PHONE?8000:v&&v.localService?3000:4500,true);TTS.speak(u)};next()}
 const narrate=i=>{$('nar').dataset.i=i;if(VOL.auto)speak(guideText(i));narUI()};
 const clearNar=()=>{delete $('nar').dataset.i;stopNar();narUI()};
 window.addEventListener('keydown',e=>{if(!nar)return;e.preventDefault();e.stopImmediatePropagation();stopNar()},true);
@@ -473,6 +512,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.hasAttribute('data-guide'))speak(guideText(+b.dataset.guide));else if(b.closest('#opts'))stopNar();
  if(!b.closest('#opts'))sfx('click')},true);
 window.addEventListener('pagehide',()=>TTS&&TTS.cancel());
+document.addEventListener('click',e=>{if(nar&&PHONE&&!e.target.closest('button,input,select,label,canvas'))stopNar()});
+if(!TTS){const p=document.createElement('p');p.textContent=NOTTS;$('setup').querySelector('.foot').before(p)}
 /* 音樂與音效：以物理模擬撥弦、木琴與殘響合成 */
 let AC=null,GM,GS,RV,NB,mTimer,mPos=0,mNext=0,own=null;const KS={};
 function audioOn(){if(AC){AC.resume();return}const K=window.AudioContext||window.webkitAudioContext;if(!K)return;AC=new K();const R=AC.sampleRate,lim=AC.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=4;lim.connect(AC.destination);
@@ -645,7 +686,7 @@ $('sN').onchange=drawSeats;
 const setSpeed=v=>{SPEED=v;$('bSpeed').textContent='速度：'+(v<1?'快':'一般')};
 $('bSpeed').onclick=()=>setSpeed(SPEED<1?1:.35);
 $('setup').addEventListener('cancel',e=>{if(!G)e.preventDefault()});
-$('sGo').onclick=()=>{const n=+$('sN').value;setSpeed(+$('sS').value);$('setup').close();audioOn();stopNar();GEN++;play({seats:seats.slice(0,n).map((s,i)=>({name:s.name||'玩家'+PN[i],ai:s.ai})),max:+$('sR').value})};
+$('sGo').onclick=()=>{const n=+$('sN').value;setSpeed(+$('sS').value);$('setup').close();audioOn();stopNar();GEN++;play({seats:seats.slice(0,n).map((s,i)=>({name:s.name||'玩家'+PN[i],ai:s.ai})),max:+$('sR').value});if(VOL.auto&&VOL.voice)speak('歡迎來到綠活圖遊台灣。走到景點時，會為你播放導覽。')};
 $('bLeg').onclick=()=>legend();
 $('bRules').onclick=()=>$('rules').showModal();
 const openSetup=()=>{$('sX').hidden=!G;$('sGo').textContent=G&&!G.done?'放棄目前這局，重新開始':'開始遊戲';$('setup').showModal()};
